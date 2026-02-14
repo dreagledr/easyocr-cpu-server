@@ -3,6 +3,7 @@ import easyocr
 import io
 import numpy as np
 import cv2
+import os
 
 app = Flask(__name__)
 
@@ -99,4 +100,5 @@ def process_image():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000, debug=False)
+    port = int(os.environ.get('PORT', 8000))
+    app.run(host='0.0.0.0', port=port, debug=False)

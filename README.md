@@ -116,11 +116,17 @@ reader = easyocr.Reader(['en', 'ru', 'fr'], gpu=False)  # Add desired language c
 
 ## Configuration
 
-The server runs on `0.0.0.0:8000` by default. To change the port or host, modify the last line in `ocr_server.py`:
+The server runs on `0.0.0.0:8000` by default. You can change the port by setting the `PORT` environment variable:
 
-```python
-app.run(host='0.0.0.0', port=8000, debug=False)
+```bash
+# Using Docker
+docker run -p 8080:8080 -e PORT=8080 ocr-server
+
+# Using manual installation
+PORT=8080 python ocr_server.py
 ```
+
+The server will listen on the port specified by the `PORT` environment variable, or fall back to port 8000 if the variable is not set.
 
 ## Error Handling
 
